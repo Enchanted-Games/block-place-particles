@@ -43,7 +43,7 @@
         "entity.ItemFrameMixin",
         "entity.LightningBoltMixin",
         "entity.LocalPlayer_EntityMixin",
-        "entity.projectile_particles.SnowballMixin",
+        "entity.projectile_particles.ThrowableBallProjectileMixin",
         "entity.projectile_particles.ThrownEggMixin",
         "fluids.LavaFluid",
         "items.BlockItem",

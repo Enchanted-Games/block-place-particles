@@ -24,7 +24,7 @@ import org.spongepowered.asm.mixin.injection.At;
 @Mixin(BlockTransformer.class)
 public class BlockTransformerMixin {
     @WrapOperation(
-        at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/Level;playSound(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/core/BlockPos;Lnet/minecraft/sounds/SoundEvent;Lnet/minecraft/sounds/SoundSource;FF)V"),
+        at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/Level;playSound(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/core/BlockPos;Lnet/minecraft/sounds/SoundEvent;Lnet/minecraft/sounds/SoundSource;)V"),
         method =
             //? if fabric {
             "transformBlock"
@@ -38,8 +38,6 @@ public class BlockTransformerMixin {
         BlockPos pos,
         SoundEvent sound,
         SoundSource source,
-        float volume,
-        float pitch,
         Operation<Void> original,
         UseOnContext context,
         //? if neoforge {
@@ -47,7 +45,7 @@ public class BlockTransformerMixin {
         *///? }
         @Local(name = "oldBlockState") BlockState oldBlockState
     ) {
-        original.call(level, except, pos, sound, source, volume, pitch);
+        original.call(level, except, pos, sound, source);
         if(!(level instanceof ClientLevel clientLevel)) {
             return;
         }
