@@ -771,7 +771,7 @@ public class SpawnParticles {
 
         for (int i = 0; i < particlesAmount; i++) {
             double particleX = entityX + ((level.getRandom().nextFloat() * 0.5) - 0.25);
-            double particleY = entityY + ((level.getRandom().nextFloat() * 0.5) - 0.25) + 0.15;
+            double particleY = entityY + (level.getRandom().nextFloat() * 0.5) + 0.05;
             double particleZ = entityZ + ((level.getRandom().nextFloat() * 0.5) - 0.25);
 
             // skip spawning if the particle is out of the block bounds
