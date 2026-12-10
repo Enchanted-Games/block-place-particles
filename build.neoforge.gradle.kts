@@ -1,5 +1,8 @@
 @file:Suppress("UnstableApiUsage")
 
+import org.gradle.kotlin.dsl.add
+
+
 plugins {
     id("net.neoforged.moddev")
     id("me.modmuss50.mod-publish-plugin")
@@ -87,6 +90,8 @@ neoForge {
         register("client") {
             gameDirectory = rootProject.file("run/")
             client()
+            programArguments.add("--username=Enchanted_Games")
+            programArguments.add("--uuid=aa495c8b-5acf-4e0c-bbdb-df4cfa643e3a")
         }
         register("server") {
             gameDirectory = rootProject.file("run/")

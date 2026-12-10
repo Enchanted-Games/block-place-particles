@@ -79,9 +79,13 @@ loom {
     }
 
     runConfigs.all {
-        runDir = "../../run"
-        isIdeConfigGenerated = true
+        runDirectory = file("../../run")
+        generateRunConfig = true
         preferGradleTask = false
+    }
+    runConfigs.configureEach {
+        programArguments.add("--username=Enchanted_Games")
+        programArguments.add("--uuid=aa495c8b-5acf-4e0c-bbdb-df4cfa643e3a")
     }
 }
 
