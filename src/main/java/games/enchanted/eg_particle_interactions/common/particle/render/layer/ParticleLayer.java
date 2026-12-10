@@ -1,23 +1,26 @@
 package games.enchanted.eg_particle_interactions.common.particle.render.layer;
 
+import com.mojang.blaze3d.pipeline.RenderPipeline;
 import games.enchanted.eg_particle_interactions.common.compat.iris.IrisApiUser;
 import games.enchanted.eg_particle_interactions.common.particle.ParticleContext;
 import games.enchanted.eg_particle_interactions.common.particle.appearance.ParticleAppearance;
 import games.enchanted.eg_particle_interactions.common.particle.appearance.render.RenderConfig;
 import games.enchanted.eg_particle_interactions.common.particle.appearance.texture.TextureConfig;
-import games.enchanted.eg_particle_interactions.common.particle.render.PipelineGroup;
+import games.enchanted.eg_particle_interactions.common.particle.render.PIRenderPipelines;
+import net.minecraft.client.renderer.oit.OitStage;
+import net.minecraft.client.renderer.pipeline.RenderPipelines;
 import net.minecraft.resources.Identifier;
 import org.jspecify.annotations.Nullable;
 
 import java.util.HashMap;
 import java.util.Map;
+import java.util.function.BiFunction;
 
 public record ParticleLayer(
     boolean translucent,
     Identifier atlasTexture,
     @Nullable Identifier maskAtlasTexture,
-    PipelineGroup pipeline,
-    PipelineGroup maskPipeline
+    BiFunction<@Nullable OitStage, Boolean, @Nullable RenderPipeline> pipelineProvider
 ) {
     private static final Map<Identity, ParticleLayer> EXISTING_LAYERS = new HashMap<>();
 
@@ -40,8 +43,10 @@ public record ParticleLayer(
             renderConfig.isTranslucent(),
             texture.getAtlas(context).texturePath(),
             hasMask ? maskTexture.getAtlas(context).texturePath() : null,
-            renderConfig.toPipeline(false),
-            renderConfig.toPipeline(true)
+            (oitStage, useMask) -> {
+                RenderPipelines.ParticleParameters params = new RenderPipelines.ParticleParameters(renderConfig.toPipelineVariant(), oitStage);
+                return useMask ? PIRenderPipelines.maskParticle(params) : RenderPipelines.particle(params);
+            }
         );
         EXISTING_LAYERS.put(identity, layer);
         return layer;

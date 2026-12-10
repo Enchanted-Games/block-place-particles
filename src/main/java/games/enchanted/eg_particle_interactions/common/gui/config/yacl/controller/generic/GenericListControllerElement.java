@@ -8,9 +8,9 @@ import games.enchanted.eg_particle_interactions.common.ParticleInteractionsMod;
 import games.enchanted.eg_particle_interactions.common.mixin.mod_compat.yacl.accessor.DropdownWidgetAccessor;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.input.CharacterEvent;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Item;
@@ -46,10 +46,10 @@ public abstract class GenericListControllerElement<T, R extends AbstractDropdown
     }
 
     @Override
-    protected void extractValueText(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
+    protected void extractValueText(GuiGraphicsExtractor graphics) {
         var oldDimension = getDimension();
         setDimension(getDimension().withWidth(getDimension().width() - getDecorationPadding()));
-        super.extractValueText(graphics, mouseX, mouseY, delta);
+        super.extractValueText(graphics);
         setDimension(oldDimension);
         if (currentItem != null) {
             this.extractItemIcon(graphics, getItemToRender(currentItem), getDimension().xLimit() - getXPadding() - getDecorationPadding() + 2, getDimension().y() + 2);
@@ -58,20 +58,20 @@ public abstract class GenericListControllerElement<T, R extends AbstractDropdown
 
     protected void extractItemIcon(GuiGraphicsExtractor graphics, Item item, int x, int y) {
         if(Minecraft.getInstance().level == null) {
-            graphics.blitSprite(RenderPipelines.GUI_TEXTURED, COMPONENTS_NOT_BOUND_ICON, x, y, 16, 16);
+            graphics.blitSprite(GuiPipeline.TEXTURED, COMPONENTS_NOT_BOUND_ICON, x, y, 16, 16);
             return;
         }
         if(item == null) return;
         if(item == Items.AIR) {
-            graphics.blitSprite(RenderPipelines.GUI_TEXTURED, MISSING_ITEM_ICON_SPRITE, x, y, 16, 16);
+            graphics.blitSprite(GuiPipeline.TEXTURED, MISSING_ITEM_ICON_SPRITE, x, y, 16, 16);
             return;
         }
         graphics.fakeItem(new ItemStack(item), x, y);
     }
 
     @Override
-    protected void extractHoveredControl(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
-        super.extractHoveredControl(graphics, mouseX, mouseY, delta);
+    protected void extractHoveredControl(GuiGraphicsExtractor graphics) {
+        super.extractHoveredControl(graphics);
 
         Component text = this.getHoverTooltipText();
         if(text == null) return;

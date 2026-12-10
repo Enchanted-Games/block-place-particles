@@ -8,7 +8,7 @@ import games.enchanted.eg_particle_interactions.common.registry.ObjectOrTagLocat
 import games.enchanted.eg_particle_interactions.common.registry.RegistryHelpers;
 import games.enchanted.eg_particle_interactions.common.util.TextUtil;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -103,6 +103,6 @@ public class BlockLocationControllerElement extends GenericListControllerElement
     }
 
     protected void renderTagIcon(GuiGraphicsExtractor graphics, int x, int y) {
-        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, BLOCK_TAG_ICON, x, y, 16, 16);
+        graphics.blitSprite(GuiPipeline.TEXTURED, BLOCK_TAG_ICON, x, y, 16, 16);
     }
 }

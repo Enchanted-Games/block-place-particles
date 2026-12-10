@@ -1,12 +1,14 @@
 package games.enchanted.eg_particle_interactions.common.particle.vanilla;
 
 import com.mojang.serialization.Codec;
+import com.mojang.serialization.JavaOps;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import games.enchanted.eg_particle_interactions.common.codecs.ModCodecs;
 import games.enchanted.eg_particle_interactions.common.particle.component.ParticleComponentMap;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleType;
+import net.minecraft.nbt.NbtOps;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
@@ -47,6 +49,6 @@ public class PIVanillaParticleOptions implements ParticleOptions {
     }
 
     public static StreamCodec<? super RegistryFriendlyByteBuf, PIVanillaParticleOptions> streamCodec(ParticleType<PIVanillaParticleOptions> type) {
-        return ByteBufCodecs.fromCodec(createCodec(type));
+        return ByteBufCodecs.fromCodecTrusted(createCodec(type));
     }
 }

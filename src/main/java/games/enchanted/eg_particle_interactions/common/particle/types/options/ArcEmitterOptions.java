@@ -87,7 +87,7 @@ public class ArcEmitterOptions implements PIParticleOptions {
     }
 
     public static StreamCodec<? super RegistryFriendlyByteBuf, ArcEmitterOptions> streamCodec(PIParticleType<ArcEmitterOptions> type) {
-        return ByteBufCodecs.fromCodec(createCodec(type));
+        return ByteBufCodecs.fromCodecTrusted(createCodec(type));
     }
 
     @Override

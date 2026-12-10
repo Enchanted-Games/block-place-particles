@@ -50,7 +50,7 @@ public class FluidLocationControllerElement extends GenericListControllerElement
 
     @Override
     public Item getItemToRender(Identifier value) {
-        return RegistryHelpers.getFluidFromLocation(value).getBucket();
+        return RegistryHelpers.lookupObject(RegistryHelpers.getFluidFromLocation(value).getBucket().identifier(), BuiltInRegistries.ITEM);
     }
 
     @Override

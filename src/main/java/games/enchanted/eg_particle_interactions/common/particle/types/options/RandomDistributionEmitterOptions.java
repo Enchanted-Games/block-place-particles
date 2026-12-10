@@ -82,7 +82,7 @@ public class RandomDistributionEmitterOptions implements PIParticleOptions {
     }
 
     public static StreamCodec<? super RegistryFriendlyByteBuf, RandomDistributionEmitterOptions> streamCodec(PIParticleType<RandomDistributionEmitterOptions> type) {
-        return ByteBufCodecs.fromCodec(createCodec(type));
+        return ByteBufCodecs.fromCodecTrusted(createCodec(type));
     }
 
     @Override

@@ -1,9 +1,6 @@
 package games.enchanted.eg_particle_interactions.common.particle.component.type;
 
 import com.mojang.serialization.Codec;
-import net.minecraft.network.FriendlyByteBuf;
-import net.minecraft.network.codec.ByteBufCodecs;
-import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.phys.Vec3;
 
 public record Vec3Component(Vec3 vec3) {
@@ -18,12 +15,6 @@ public record Vec3Component(Vec3 vec3) {
         Vec3Component::new,
         Vec3Component::vec3
     ).withAlternative(DOUBLE_CODEC);
-
-    public static final StreamCodec<FriendlyByteBuf, Vec3Component> STREAM_CODEC = StreamCodec.composite(
-        ByteBufCodecs.fromCodec(Vec3.CODEC),
-        Vec3Component::vec3,
-        Vec3Component::new
-    );
 
     public static Vec3Component scalar(float value) {
         return new Vec3Component(new Vec3(value, value, value));

@@ -23,7 +23,7 @@ public class SimpleParticleOptions implements PIParticleOptions {
     }
 
     public static StreamCodec<? super RegistryFriendlyByteBuf, SimpleParticleOptions> streamCodec(PIParticleType<SimpleParticleOptions> type) {
-        return ByteBufCodecs.fromCodec(createCodec(type));
+        return ByteBufCodecs.fromCodecTrusted(createCodec(type));
     }
 
     @Override

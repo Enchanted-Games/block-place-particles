@@ -21,7 +21,7 @@ import net.minecraft.client.renderer.feature.FeatureRenderer;
 import net.minecraft.client.renderer.feature.FeatureRendererType;
 import net.minecraft.client.renderer.feature.submit.SubmitNode;
 import net.minecraft.client.renderer.oit.OitStage;
-import net.minecraft.client.renderer.texture.AbstractTexture;
+import net.minecraft.client.renderer.texture.TextureHandle;
 import net.minecraft.client.renderer.texture.TextureManager;
 import org.jspecify.annotations.Nullable;
 
@@ -99,31 +99,22 @@ public class CustomParticleGeometryFeatureRenderer implements FeatureRenderer<Cu
             if(executeInfo == null) continue;
 
             boolean renderWithMask = layer.renderWithMask();
-            PipelineGroup pipelineGroup = renderWithMask ? layer.maskPipeline() : layer.pipeline();
-            if(stage != null) {
-                RenderPipeline pipeline = getOitPipeline(stage, pipelineGroup, layer);
-                renderPass.setPipeline(RenderSystem.getCompiledPipeline(pipeline));
-            } else {
-                renderPass.setPipeline(RenderSystem.getCompiledPipeline(pipelineGroup.pipeline()));
+            RenderPipeline pipeline = layer.pipelineProvider().apply(stage, renderWithMask);
+            if (pipeline == null) {
+                throw new IllegalStateException("No pipeline for particle layer " + layer + " with OIT stage " + stage);
             }
+            renderPass.setPipeline(RenderSystem.getCompiledPipeline(pipeline, renderPass.activeSubpass()));
+
             renderPass.setVertexBuffer(0, executeInfo.vertexBuffer().slice());
             renderPass.setIndexBuffer(executeInfo.indexBuffer(), executeInfo.indexType());
-            AbstractTexture texture = textureManager.getTexture(layer.atlasTexture());
-            renderPass.setUniform("Sampler0", texture.getTextureView(), texture.getSampler());
+            TextureHandle texture = textureManager.getTexture(layer.atlasTexture());
+            renderPass.setUniform("Sampler0", texture.textureView(), texture.sampler());
             if(layer.maskAtlasTexture() != null && renderWithMask) {
-                AbstractTexture maskTexture = textureManager.getTexture(layer.maskAtlasTexture());
-                renderPass.setUniform(PIRenderPipelines.MASK_SAMPLER_SEMANTIC_NAME, maskTexture.getTextureView(), maskTexture.getSampler());
+                TextureHandle maskTexture = textureManager.getTexture(layer.maskAtlasTexture());
+                renderPass.setUniform(PIRenderPipelines.MASK_SAMPLER_SEMANTIC_NAME, maskTexture.textureView(), maskTexture.sampler());
             }
 
             renderPass.drawIndexed(executeInfo.indexCount(), 1, executeInfo.firstIndex(), executeInfo.baseVertex(), 0);
-        }
-    }
-
-    private static RenderPipeline getOitPipeline(final OitStage stage, final PipelineGroup group, final ParticleLayer layer) {
-        if (group.oitSet() == null) {
-            throw new IllegalStateException("[Particle Interactions]: No OIT pipeline set for particle layer: " + layer);
-        } else {
-            return group.oitSet().getPipeline(stage);
         }
     }
 

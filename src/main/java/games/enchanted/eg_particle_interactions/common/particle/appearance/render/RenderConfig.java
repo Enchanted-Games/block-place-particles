@@ -4,7 +4,7 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import games.enchanted.eg_particle_interactions.common.particle.render.PIRenderPipelines;
 import games.enchanted.eg_particle_interactions.common.particle.render.PipelineGroup;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.renderer.pipeline.variant.ParticleRenderPipelineVariant;
 import net.minecraft.util.StringRepresentable;
 
 public record RenderConfig(AlphaHandling alphaHandling, boolean backfaceCulling) {
@@ -25,33 +25,17 @@ public record RenderConfig(AlphaHandling alphaHandling, boolean backfaceCulling)
         return this.alphaHandling() == AlphaHandling.TRANSLUCENT;
     }
 
-    public PipelineGroup toPipeline(boolean maskTexture) {
+    public ParticleRenderPipelineVariant toPipelineVariant() {
         if(this.alphaHandling() == AlphaHandling.CUTOUT) {
             if(this.backfaceCulling()) {
-                if(maskTexture) {
-                    return new PipelineGroup(PIRenderPipelines.MASK_CUTOUT_PARTICLE, null);
-                } else {
-                    return new PipelineGroup(RenderPipelines.OPAQUE_PARTICLE, null);
-                }
+                return ParticleRenderPipelineVariant.OPAQUE;
             }
-            if(maskTexture) {
-                return new PipelineGroup(PIRenderPipelines.MASK_BACKFACE_CUTOUT_PARTICLE, null);
-            } else {
-                return new PipelineGroup(PIRenderPipelines.BACKFACE_CUTOUT_PARTICLE, null);
-            }
+            return PIRenderPipelines.BACKFACE_CUTOUT_PARTICLE_VARIANT;
         }
 
         if(this.backfaceCulling()) {
-            if(maskTexture) {
-                return new PipelineGroup(PIRenderPipelines.MASK_TRANSLUCENT_PARTICLE, PIRenderPipelines.MASK_OIT_PARTICLE);
-            } else {
-                return new PipelineGroup(RenderPipelines.TRANSLUCENT_PARTICLE, RenderPipelines.OIT_PARTICLE);
-            }
+            return ParticleRenderPipelineVariant.TRANSLUCENT;
         }
-        if(maskTexture) {
-            return new PipelineGroup(PIRenderPipelines.MASK_BACKFACE_TRANSLUCENT_PARTICLE, PIRenderPipelines.MASK_BACKFACE_OIT_PARTICLE);
-        } else {
-            return new PipelineGroup(PIRenderPipelines.BACKFACE_TRANSLUCENT_PARTICLE, PIRenderPipelines.BACKFACE_OIT_PARTICLE);
-        }
+        return PIRenderPipelines.BACKFACE_TRANSLUCENT_PARTICLE_VARIANT;
     }
 }

@@ -102,8 +102,8 @@ public class DebugScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(@NonNull GuiGraphicsExtractor context, int mouseX, int mouseY, float delta) {
-        super.extractRenderState(context, mouseX, mouseY, delta);
+    public void extractRenderState(@NonNull GuiGraphicsExtractor context) {
+        super.extractRenderState(context);
         context.textRenderer().accept(TextAlignment.CENTER, this.width / 2, this.layout.getHeaderHeight(), this.title);
     }
 
