@@ -4,9 +4,11 @@
 import games.enchanted.eg_particle_interactions.common.Constants;
 import games.enchanted.eg_particle_interactions.common.ParticleInteractionsMod;
 import games.enchanted.eg_particle_interactions.common.config.compat.ConfigScreenCreator;
+import games.enchanted.eg_particle_interactions.common.particle.vanilla.PIVanillaParticleResources;
 import games.enchanted.eg_particle_interactions.common.particle.vanilla.PIVanillaParticles;
 import games.enchanted.eg_particle_interactions.neoforge.registry.NeoParticleProviderRegistry;
 import games.enchanted.eg_particle_interactions.neoforge.registry.NeoReloadListenerRegistry;
+import net.minecraft.client.core.registries.ClientRegistries;
 import net.minecraft.core.registries.Registries;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
@@ -40,7 +42,12 @@ public class NeoForgeEntry {
                 PIVanillaParticles.init();
             }
         });
-        bus.addListener(NeoParticleProviderRegistry::registerParticleProviders);
+        bus.addListener((RegisterEvent event) -> {
+            if(event.getRegistry().key().equals(ClientRegistries.PARTICLE_PROVIDER)) {
+                PIVanillaParticleResources.init();
+            }
+        });
+        NeoParticleProviderRegistry.REGISTER.register(bus);
 
         // register config screen
         ConfigScreenCreator screenCreator = ConfigScreenCreator.getScreenCreator();

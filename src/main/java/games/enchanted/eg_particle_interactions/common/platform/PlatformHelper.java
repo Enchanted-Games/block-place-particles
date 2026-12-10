@@ -1,8 +1,7 @@
 package games.enchanted.eg_particle_interactions.common.platform;
 
 import games.enchanted.eg_particle_interactions.common.gui.debug.actions.ReloadCustomAssetsAction;
-import games.enchanted.eg_particle_interactions.common.particle.vanilla.PIVanillaParticles;
-import games.enchanted.eg_particle_interactions.common.Constants;
+import games.enchanted.eg_particle_interactions.common.particle.vanilla.PIVanillaParticleResources;
 //? if neoforge {
 /*import games.enchanted.eg_particle_interactions.neoforge.NeoForgeEntry;
 import games.enchanted.eg_particle_interactions.neoforge.registry.NeoParticleProviderRegistry;
@@ -13,7 +12,6 @@ import net.neoforged.fml.loading.FMLPaths;
 import net.neoforged.fml.loading.LoadingModList;
 import org.apache.commons.lang3.NotImplementedException;
 *///?} else {
-
 import games.enchanted.eg_particle_interactions.fabric.resource.FabricResourceLoaderRegisterer;
 import net.fabricmc.fabric.api.client.particle.v1.ParticleProviderRegistry;
 import net.fabricmc.loader.api.FabricLoader;
@@ -126,7 +124,7 @@ public class PlatformHelper {
     /**
      * Registers a particle to a particle provider
      */
-    public static <T extends ParticleOptions> void registerParticleProvider(ParticleType<T> particleType, PIVanillaParticles.SpriteProviderReg<T> particleProvider) {
+    public static <T extends ParticleOptions> void registerParticleProvider(ParticleType<T> particleType, PIVanillaParticleResources.SpriteProviderReg<T> particleProvider) {
         //? if fabric {
         ParticleProviderRegistry.getInstance().register(particleType, particleProvider::create);
         //?} else {

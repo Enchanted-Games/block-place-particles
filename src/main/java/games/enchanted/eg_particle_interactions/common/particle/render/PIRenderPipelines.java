@@ -46,7 +46,15 @@ public class PIRenderPipelines {
                     .withCull(parameters.variant().cull());
                 return RenderPipelines.finishDynamicPipeline(
                     builder,
-                    "eg_particle_interactions_mask_particles_" + parameters.variant().name(),
+                    //? if neoforge {
+                    /*ParticleInteractionsMod.id(
+                    *///? }
+                    "eg_particle_interactions_mask_particles_" + parameters.variant().name()
+                    //? if neoforge {
+                    /*),
+                    *///? } else {
+                    ,
+                    //? }
                     parameters.variant().supportsOit(),
                     parameters.oitStage(),
                     nonOitBuilder -> nonOitBuilder.withColorTargetState(parameters.variant().nonOitColorTargetState())
