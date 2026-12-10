@@ -64,6 +64,8 @@ public abstract class LocalPlayer_EntityMixin {
             return;
         }
 
+        if(player.isInvisible()) return;
+
         eg_particle_interactions$ticksUntilNextBlockDisturbance = MathHelper.randomBetween(2, 5);
         BlockPos verticalOffsetBlockPos = BlockPos.containing(insideBlockPos.getX(), this.getY() + 0.1, insideBlockPos.getZ());
         SpawnParticles.spawnBlockDisturbanceParticles(clientLevel, verticalOffsetBlockPos, level.getBlockState(verticalOffsetBlockPos), this.getX(), this.getY(), this.getZ(), this.getDeltaMovement(), player.isSprinting());
