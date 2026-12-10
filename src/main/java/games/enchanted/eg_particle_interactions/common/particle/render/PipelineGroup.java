@@ -1,6 +1,6 @@
 package games.enchanted.eg_particle_interactions.common.particle.render;
 
-import com.mojang.renderpearl.api.pipeline.RenderPipeline;
+import com.mojang.blaze3d.pipeline.RenderPipeline;
 import net.minecraft.client.renderer.oit.OitPipelineSet;
 import org.jspecify.annotations.Nullable;
 

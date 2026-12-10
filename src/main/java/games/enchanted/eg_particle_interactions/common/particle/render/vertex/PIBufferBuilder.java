@@ -5,11 +5,11 @@ import games.enchanted.eg_particle_interactions.common.mixin.client.accessor.cli
 import org.jspecify.annotations.Nullable;
 import org.lwjgl.system.MemoryUtil;
 
-//? if minecraft: >= 26.2 {
-import com.mojang.renderpearl.api.vertex.VertexFormat;
-import com.mojang.renderpearl.api.vertex.VertexFormatElement;
+//? if minecraft: <= 26.3 {
+/*import com.mojang.blaze3d.vertex.VertexFormat;
+import com.mojang.blaze3d.vertex.VertexFormatElement;
+*///? }
 import com.mojang.renderpearl.api.pipeline.PrimitiveTopology;
-//? }
 
 public class PIBufferBuilder extends BufferBuilder {
     private static final int POSITION_SEMANTIC_ID = 0;

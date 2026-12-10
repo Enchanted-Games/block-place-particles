@@ -7,7 +7,7 @@ import com.mojang.blaze3d.vertex.VertexFormat;
 *///? } else {
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.renderpearl.api.GpuFormat;
-import com.mojang.renderpearl.api.vertex.VertexFormat;
+import com.mojang.blaze3d.vertex.VertexFormat;
 //? }
 
 public class PIVertexFormats {

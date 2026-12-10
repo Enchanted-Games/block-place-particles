@@ -9,6 +9,12 @@ plugins {
 stonecutter {
     val (version, loader) = current.project.split('-', limit = 2)
     properties.tags(version, loader)
+
+    replacements.string(current.parsed >= "26.4") {
+        replace("com.mojang.renderpearl.api.pipeline.RenderPipeline", "com.mojang.blaze3d.pipeline.RenderPipeline")
+        replace("com.mojang.renderpearl.api.vertex.VertexFormat", "com.mojang.blaze3d.vertex.VertexFormat")
+        replace("com.mojang.renderpearl.api.vertex.VertexFormatElement", "com.mojang.blaze3d.vertex.VertexFormatElement")
+    }
 }
 
 val minecraft = stonecutter.current.version
@@ -71,9 +77,6 @@ dependencies {
     if(hasProperty("deps.iris")) {
         compileOnly("maven.modrinth:iris:${property("deps.iris")}")
     }
-}
-
-stonecutter {
 }
 
 neoForge {
