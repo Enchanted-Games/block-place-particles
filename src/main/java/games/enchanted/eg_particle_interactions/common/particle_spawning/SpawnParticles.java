@@ -767,7 +767,7 @@ public class SpawnParticles {
         OverridePreset override = BlockOverrideManager.getForBlock(blockState, origin);
         ParticleContext context = ParticleContext.block(level, blockState, blockPos);
 
-        int particlesAmount = MathHelper.randomBetween(1, 2) * speed > 0.25 || isSprinting ? 1 : 2;
+        int particlesAmount = speed > 0.25 || isSprinting ? 2 : 1;
 
         for (int i = 0; i < particlesAmount; i++) {
             double particleX = entityX + ((level.getRandom().nextFloat() * 0.5) - 0.25);
