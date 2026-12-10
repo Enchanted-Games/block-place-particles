@@ -27,34 +27,11 @@ icon = "assets/eg_particle_interactions/icon.png"
 # fabric versions: https://fabricmc.net/develop/
 
 [fabric]
-deps.fabric-loader = "0.19.5"
-dep_str.fabric-loader = ">=0.19.5"
+deps.fabric-loader = "0.20.1"
+dep_str.fabric-loader = ">=0.20.0"
 
 [neoforge]
 neo_icon_property = "iconFile"
-
-["26.1"]
-deps.minecraft = "26.1.2"
-
-[fabric."26.1"]
-dep_str.minecraft = ">=26.1 <26.2"
-
-deps.fabric-api = "0.152.1+26.1.2"
-dep_str.fabric-api = ">=0.146.1+26.1.2"
-
-deps.modmenu = "18.0.0-beta.1"
-deps.yacl = "3.9.4+26.1-fabric"
-deps.iris = "1.11.3+26.1-fabric"
-
-[neoforge."26.1"]
-dep_str.minecraft = "[26.1,26.2)"
-
-deps.neoforge = "26.1.2.76"
-deps.yacl = "3.9.4+26.1-neoforge"
-deps.iris = "1.11.3+26.1-neoforge"
-
-neo_icon_property = "logoFile"
-
 
 ["26.3"]
 deps.minecraft = "26.3"
@@ -72,6 +49,26 @@ deps.iris = "1.11.6+26.3-fabric"
 [neoforge."26.3"]
 dep_str.minecraft = "[26.3,26.4)"
 
-deps.neoforge = "26.3.0.66-beta"
+deps.neoforge = "26.3.0.119"
 deps.yacl = "3.9.7+26.3-neoforge"
 deps.iris = "1.11.7+26.3-neoforge"
+
+["26.4"]
+deps.minecraft = "26.4"
+
+[fabric."26.4"]
+dep_str.minecraft = ">=26.4 <26.5"
+
+deps.fabric-api = "0.169.2+26.4"
+dep_str.fabric-api = ">=0.169.2+26.4"
+
+deps.modmenu = "22.0.0-rc.1"
+deps.yacl = "3.9.12+26.4-fabric"
+deps.iris = "1.12.4+26.4-fabric"
+
+[neoforge."26.4"]
+dep_str.minecraft = "[26.4,26.5)"
+
+deps.neoforge = "26.4.0.9-beta"
+deps.yacl = "3.9.12+26.4-neoforge"
+deps.iris = "1.12.4+26.4-fabric"
