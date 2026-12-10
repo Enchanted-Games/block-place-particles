@@ -26,7 +26,6 @@ stonecutter {
                 version("$version-${loaderName}", version).buildscript = "build.$it.gradle.kts"
             }
 
-        ver("26.3", "fabric", "neoforge")
         ver("26.4", "fabric", "neoforge")
 
         vcsVersion = "26.4-fabric"
