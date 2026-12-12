@@ -2,6 +2,9 @@
     "texture_config": {
         "type": "block_texture"
     },
+    "render_config": {
+        "alpha_handling": "translucent"
+    },
     "uv": {
         "type": "random_within_sprite"
     },
