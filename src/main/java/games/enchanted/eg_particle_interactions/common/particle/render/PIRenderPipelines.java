@@ -34,7 +34,7 @@ public class PIRenderPipelines {
     public static RenderPipeline maskParticle(RenderPipelines.@NonNull ParticleParameters params) {
         return RenderPipelines.dynamicPipeline(
             params,
-            "particle",
+            "eg_particle_interactions_mask_particle",
             parameters -> {
                 RenderPipeline.Builder builder = RenderPipeline.builder(RenderPipelines.MATRICES_FOG_SNIPPET)
                     .withVertexShader(MASK_PARTICLE_SHADER)
