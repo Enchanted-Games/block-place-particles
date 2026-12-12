@@ -28,17 +28,17 @@ public record ParticleLayer(
         TextureConfig texture = appearance.textureConfig();
         TextureConfig maskTexture = appearance.maskConfig();
         RenderConfig renderConfig = appearance.renderConfig();
+        boolean hasMask = appearance.maskConfig().containsValidMaskSprites();
 
         Identity identity = new Identity(
             texture.getAtlas(context).texturePath(),
-            maskTexture.getAtlas(context).texturePath(),
+            hasMask ? maskTexture.getAtlas(context).texturePath() : null,
             renderConfig
         );
         if(EXISTING_LAYERS.containsKey(identity)) {
             return EXISTING_LAYERS.get(identity);
         }
 
-        boolean hasMask = appearance.maskConfig().containsValidMaskSprites();
         ParticleLayer layer = new ParticleLayer(
             renderConfig.isTranslucent(),
             texture.getAtlas(context).texturePath(),
