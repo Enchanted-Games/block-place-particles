@@ -99,7 +99,7 @@ public class CustomParticleGeometryFeatureRenderer implements FeatureRenderer<Cu
             if(executeInfo == null) continue;
 
             boolean renderWithMask = layer.renderWithMask();
-            RenderPipeline pipeline = layer.pipelineProvider().apply(stage, renderWithMask);
+            RenderPipeline pipeline = layer.pipelineProvider().get(stage, renderWithMask);
             if (pipeline == null) {
                 throw new IllegalStateException("No pipeline for particle layer " + layer + " with OIT stage " + stage);
             }

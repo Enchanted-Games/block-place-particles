@@ -20,7 +20,7 @@ public record ParticleLayer(
     boolean translucent,
     Identifier atlasTexture,
     @Nullable Identifier maskAtlasTexture,
-    BiFunction<@Nullable OitStage, Boolean, @Nullable RenderPipeline> pipelineProvider
+    PipelineProvider pipelineProvider
 ) {
     private static final Map<Identity, ParticleLayer> EXISTING_LAYERS = new HashMap<>();
 
@@ -43,9 +43,9 @@ public record ParticleLayer(
             renderConfig.isTranslucent(),
             texture.getAtlas(context).texturePath(),
             hasMask ? maskTexture.getAtlas(context).texturePath() : null,
-            (oitStage, useMask) -> {
+            (oitStage, useMaskPipeline) -> {
                 RenderPipelines.ParticleParameters params = new RenderPipelines.ParticleParameters(renderConfig.toPipelineVariant(), oitStage);
-                return useMask ? PIRenderPipelines.maskParticle(params) : RenderPipelines.particle(params);
+                return useMaskPipeline ? PIRenderPipelines.maskParticle(params) : RenderPipelines.particle(params);
             }
         );
         EXISTING_LAYERS.put(identity, layer);
@@ -54,6 +54,11 @@ public record ParticleLayer(
 
     public boolean renderWithMask() {
         return this.maskAtlasTexture != null && !IrisApiUser.INSTANCE.shaderpackActive();
+    }
+
+    @FunctionalInterface
+    public interface PipelineProvider {
+        @Nullable RenderPipeline get(@Nullable OitStage oitStage, boolean useMaskPipeline);
     }
 
     private record Identity(Identifier atlasTexture, @Nullable Identifier maskAtlasTexture, RenderConfig config) {
