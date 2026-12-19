@@ -13,6 +13,8 @@ This version comes with some new ice themed particles, various new particle effe
 - Added ambient particles to spectral arrows that have landed which look similar to ember particles
 
 ## Other additions & Changes
+- Updated the mod icon for the new Deep Freeze drop
+- The new snow brick block set now have snowflake particles when breaking them, placing them, etc
 - Added a new entry to the vanilla particles registry: `eg_particle_interactions:custom`. This allows you to spawn any particle interactions particle using the vanilla particle command
   - There is an option to disable this in the config called "Preserve network compatibility with vanilla clients", enabling this option will remove the `eg_particle_interactions:custom` particle after a game restart which should help if people get connection issues trying to join your world.
 - Improved the spawning of block rustling particles
@@ -21,7 +23,6 @@ This version comes with some new ice themed particles, various new particle effe
 - Fully removed the particle render distance config options
 - Soul sand and soul soil now have a change to spawn soul particles when interacted with
 - Grass blade particles are now a bit floaty in water
-- The new snow brick block set now have snowflake particles when breaking them, placing them, etc
 
 ## Fixes
 - Fixed floating point precision issue when rendering particles far away from the world origin
