@@ -6,6 +6,9 @@ import games.enchanted.eg_particle_interactions.common.particle.variable.field.m
 public class NoOpFloatModifier extends FloatFieldModifier {
     public static final MapCodec<NoOpFloatModifier> CODEC = MapCodec.unit(NoOpFloatModifier::new);
 
+    public NoOpFloatModifier() {
+    }
+
     @Override
     public MapCodec<? extends FieldModifier<Float>> codec() {
         return CODEC;

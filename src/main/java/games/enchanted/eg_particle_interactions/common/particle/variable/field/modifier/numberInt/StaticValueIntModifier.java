@@ -17,7 +17,7 @@ public class StaticValueIntModifier extends IntFieldModifier {
 
     final int value;
 
-    StaticValueIntModifier(int value) {
+    public StaticValueIntModifier(int value) {
         this.value = value;
     }
 

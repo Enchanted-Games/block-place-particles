@@ -8,6 +8,9 @@ import games.enchanted.eg_particle_interactions.common.particle.ParticleInteract
 import games.enchanted.eg_particle_interactions.common.particle.variable.ParticleVariable;
 import games.enchanted.eg_particle_interactions.common.particle.variable.field.ParticleField;
 import games.enchanted.eg_particle_interactions.common.particle.variable.field.modifier.FieldModifier;
+import games.enchanted.eg_particle_interactions.common.particle.variable.field.modifier.numberFloat.FloatFieldModifiers;
+import games.enchanted.eg_particle_interactions.common.particle.variable.field.modifier.numberFloat.NoOpFloatModifier;
+import games.enchanted.eg_particle_interactions.common.particle.variable.field.modifier.numberFloat.StaticValueFloatModifier;
 import games.enchanted.eg_particle_interactions.common.util.math.range.FloatRange;
 
 public abstract class AgeBasedFieldSet<T> extends EventAction {
@@ -43,11 +46,11 @@ public abstract class AgeBasedFieldSet<T> extends EventAction {
 
     protected abstract T remapValue(ParticleInteractionsParticle particle);
 
-    public static <T, O extends AgeBasedFieldSet<T>> MapCodec<O> createCodec(ParticleField<T> field, Codec<FieldModifier<T>> fieldModifierCodec, Function4<ParticleVariable<T>, ParticleVariable<T>, FloatRange, ParticleField<T>, O> ctor) {
+    public static <T, O extends AgeBasedFieldSet<T>> MapCodec<O> createCodec(ParticleField<T> field, ParticleVariable<T> remapMinDefault, ParticleVariable<T> remapMaxVariable, Codec<FieldModifier<T>> fieldModifierCodec, Function4<ParticleVariable<T>, ParticleVariable<T>, FloatRange, ParticleField<T>, O> ctor) {
         return RecordCodecBuilder.mapCodec(i -> i
             .group(
-                ParticleVariable.createCodec(field, fieldModifierCodec).fieldOf("remap_min").forGetter(AgeBasedFieldSet::getScaleFrom),
-                ParticleVariable.createCodec(field, fieldModifierCodec).fieldOf("remap_max").forGetter(AgeBasedFieldSet::getScaleTo),
+                ParticleVariable.createCodec(field, fieldModifierCodec).optionalFieldOf("remap_min", remapMinDefault).forGetter(AgeBasedFieldSet::getScaleFrom),
+                ParticleVariable.createCodec(field, fieldModifierCodec).optionalFieldOf("remap_max", remapMaxVariable).forGetter(AgeBasedFieldSet::getScaleTo),
                 FloatRange.CODEC.fieldOf("lifetime_percentage_range").forGetter(AgeBasedFieldSet::getAgePercentageRange)
             ).apply(
                 i,

@@ -17,7 +17,7 @@ public class StaticValueFloatModifier extends FloatFieldModifier {
 
     final float value;
 
-    StaticValueFloatModifier(float value) {
+    public StaticValueFloatModifier(float value) {
         this.value = value;
     }
 
