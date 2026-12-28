@@ -70,7 +70,10 @@ As of v0.10, this mod allows resourcepacks to define custom particles for blocks
 You can view the full list of planned features [here!](https://github.com/Enchanted-Games/block-place-particles/issues/6). Note that features may be added or removed at any time, however feel free to discuss or suggest new features on the GitHub page!
 
 ## License
-<p xmlns:cc="http://creativecommons.org/ns#" >Particle Interactions by <a href="https://enchanted.games">ioblackshaw (a.k.a. Enchanted_Games)</a> is licensed under <a href="https://polyformproject.org/licenses/strict/1.0.0" target="_blank" rel="license noopener noreferrer" style="display:inline-block;">PolyForm Strict License 1.0.0</a></p>
-An exception for commercial use is made for video content creators to monetise their videos about this software, provided that this software is not being sold or otherwise being used for monetary gain.
+Particle Interactions by <a href="https://enchanted.games">ioblackshaw (a.k.a. Enchanted_Games)</a> is licensed under <a href="https://polyformproject.org/licenses/strict/1.0.0" target="_blank" rel="license noopener noreferrer" style="display:inline-block;">PolyForm Strict License 1.0.0</a>
+
+An exception to commercial use is made for video content creators to monetise their videos about this software, provided that this software is not being sold or otherwise being used for monetary gain.
+
+This software is not to be fed through any LLM for any purpose including but not limited to: porting, rewriting, reverse engineering, clean-room re-implementing, documentation, adaptation, or training.
 
 If you wish to port this software to different platforms (including but not limited to different Minecraft versions or mod loaders), please contact me and I will grant permission if I agree with your use case.
